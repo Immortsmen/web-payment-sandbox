@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会员中心 · 本地沙盒</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span aria-hidden="true">✦</span> 会员中心</div>
+    <div class="environment">本地沙盒 · 无实际扣款</div>
+  </header>
+  <main>
+    <h1>开通 AI 会员</h1>
+    <p class="intro">选择会员商品和支付方式。</p>
+    <div class="layout">
+      <section class="card plan" aria-labelledby="plan-title">
+        <form id="purchase">
+          <fieldset>
+            <legend id="plan-title">会员商品</legend>
+            <div class="choices" id="products"></div>
+          </fieldset>
+          <fieldset class="payment-options">
+            <legend>支付方式</legend>
+            <div class="choices" id="channels"></div>
+          </fieldset>
+          <button class="primary place-order" id="create" type="submit" disabled>立即下单</button>
+        </form>
+      </section>
+      <section class="card account" aria-labelledby="account-title">
+        <h2 id="account-title">我的会员</h2>
+        <strong id="membership">正在读取</strong>
+        <p id="expiry"></p>
+      </section>
+    </div>
+    <section class="card checkout" aria-labelledby="order-title">
+      <div class="order-header">
+        <h2 id="order-title">最近订单</h2>
+        <span class="order-state" id="order-status">正在读取</span>
+      </div>
+      <p id="order-details" hidden></p>
+      <div class="actions" id="order-actions" hidden>
+        <button class="primary" id="pay" type="button">打开支付二维码</button>
+        <button id="fail" type="button">模拟支付失败</button>
+        <button id="cancel" type="button">取消订单</button>
+        <button id="replay" type="button">重放成功回调</button>
+      </div>
+      <p id="message" role="status" hidden></p>
+      <button id="reload" type="button" hidden>重新读取</button>
+    </section>
+  </main>
+  <dialog id="payment-dialog" aria-labelledby="payment-title">
+    <div class="order-header">
+      <h2 id="payment-title">模拟支付</h2>
+      <button id="payment-close" type="button" aria-label="关闭支付弹窗">关闭</button>
+    </div>
+    <p id="payment-total"></p>
+    <img id="payment-qr" width="215" height="215" alt="本地模拟收银台二维码" hidden>
+    <p id="scan-help" class="scan-help"></p>
+    <div class="actions payment-actions">
+      <a id="checkout-link" target="_blank" rel="noopener noreferrer" hidden>打开模拟收银台</a>
+      <button class="primary" id="verify" type="button">验证支付</button>
+    </div>
+    <p id="payment-status" role="status"></p>
+  </dialog>
+</body>
+</html>
